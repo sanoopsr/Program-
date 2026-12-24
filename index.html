@@ -1,64 +1,148 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Merry Christmas, Ayshu</title>
-  <link rel="stylesheet" href="style.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merry Christmas Ayshu ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&family=Noto+Sans+Malayalam:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="snow-layer" id="snowLayer"></div>
 
-  <header class="hero">
-    <h1>Merry Christmas, Ayshu</h1>
-    <p>For my love, as we celebrate a brand new chapter together under the winter lights.</p>
-  </header>
+    <canvas id="snow-canvas"></canvas>
 
-  <main class="letter-stage">
-    <div class="envelope-wrap" id="envelope" aria-label="Christmas letter for Ayshu">
-      <div class="envelope-back"></div>
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Merry Christmas</h1>
+        <h2>To My Dearest Ayshu ❤️</h2>
+        <div class="scroll-hint">താഴോട്ട് സ്ക്രോൾ ചെയ്യൂ ↓</div>
+    </section>
 
-      <article class="letter">
-        <h2>Dearest Ayshu,</h2>
-        <p>As Christmas lights fill the sky tonight, my heart feels full thinking about our journey. Even though there was a time of distance between us, every moment of that season made one thing even clearer to me. 🌟</p>
-        <p>Coming back together after all the distance has made me love you even deeper than before. Thank you for holding my hand again and giving our love a fresh start. You are not just my love — you are my peace, my happiness, and the greatest gift life has returned to me.</p>
-        <p>May this Christmas be a celebration of our new beginning. I promise I will never let go of your hand again, and I will keep loving and holding you closer through every passing season.</p>
-      </article>
+    <!-- Envelope Section -->
+    <section class="envelope-section">
+        <h2 class="section-title reveal">നിനക്കായി ഒരു കത്ത്...</h2>
 
-      <div class="flap"></div>
-      <div class="envelope-front"></div>
-      <div class="seal">♥</div>
+        <div class="envelope-wrapper reveal" id="envelopeWrapper" onclick="openLetter()">
+            <div class="envelope">
+                <div class="seal">❤️</div>
+                <div class="envelope-front"></div>
+                <div class="envelope-label">For My Ayshu</div>
+            </div>
+        </div>
+        <p class="reveal envelope-hint">(തുറക്കാൻ കത്തിൽ ടാപ്പ് ചെയ്യൂ ✨)</p>
+    </section>
+
+    <!-- Modal Overlay & Letter -->
+    <div class="overlay" id="overlay" onclick="closeLetter()"></div>
+    <div class="letter" id="letter">
+        <button class="close-btn" onclick="closeLetter()">×</button>
+        <h3>Dearest Ayshu,</h3>
+
+        <p>ഇന്ന് രാത്രി ക്രിസ്മസ് വെളിച്ചങ്ങൾ ആകാശം നിറയ്ക്കുമ്പോൾ, നമ്മുടെ യാത്രയെക്കുറിച്ച് ഓർത്ത് എന്റെ ഹൃദയം നിറയുകയാണ്. 🌟</p>
+
+        <p>എല്ലാ അകൽച്ചകളും കഴിഞ്ഞ് വീണ്ടും ഒന്നായപ്പോൾ, നിന്നെ ഞാൻ മുൻപത്തേക്കാൾ കൂടുതൽ ആഴത്തിൽ സ്നേഹിക്കുന്നു. എന്റെ കൈ പിടിച്ച് തിരികെ വന്നതിനും, നമ്മുടെ പ്രണയത്തിന് ഒരു പുതിയ തുടക്കം നൽകിയതിനും ഒരുപാട് നന്ദി. നീ എന്റെ പ്രണയം മാത്രമല്ല — എന്റെ സമാധാനവും, എന്റെ സന്തോഷവും, ജീവിതം എനിക്ക് തിരിച്ചുതന്ന ഏറ്റവും വലിയ സമ്മാനവുമാണ്.</p>
+
+        <p>ഈ ക്രിസ്മസ് നമ്മുടെ പുതിയ തുടക്കത്തിന്റെ ആഘോഷമാകട്ടെ. ഇനിയൊരിക്കലും ആ കൈകൾ വിടില്ലെന്നും, ഓരോ ഋതുക്കളിലും നിന്നെ കൂടുതൽ സ്നേഹിക്കാനും ചേർത്തുപിടിക്കാനും ഞാൻ വാക്ക് തരുന്നു.</p>
+
+        <div class="signature">Merry Christmas, My Love ❤️</div>
     </div>
-  </main>
 
-  <script>
-    const snowLayer = document.getElementById("snowLayer");
-    const glyphs = ["❄", "✦", "♥", "·"];
-    for (let i = 0; i < 36; i++) {
-      const el = document.createElement("span");
-      el.className = "flake";
-      el.textContent = glyphs[i % glyphs.length];
-      el.style.left = Math.random() * 100 + "vw";
-      el.style.fontSize = (10 + Math.random() * 14) + "px";
-      el.style.animationDuration = (7 + Math.random() * 9) + "s";
-      el.style.animationDelay = (-Math.random() * 10) + "s";
-      snowLayer.appendChild(el);
-    }
+    <script>
+        // Scroll Reveal Animation
+        function reveal() {
+            const reveals = document.querySelectorAll('.reveal');
+            for (let i = 0; i < reveals.length; i++) {
+                const windowHeight = window.innerHeight;
+                const elementTop = reveals[i].getBoundingClientRect().top;
+                const elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add('active');
+                }
+            }
+        }
+        window.addEventListener('scroll', reveal);
+        reveal();
 
-    const envelope = document.getElementById("envelope");
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) envelope.classList.add("visible");
+        // Open & Close Letter
+        function openLetter() {
+            document.getElementById('envelopeWrapper').classList.add('open');
+            setTimeout(() => {
+                document.getElementById('letter').classList.add('show');
+                document.getElementById('overlay').classList.add('show');
+            }, 450);
+        }
+
+        function closeLetter() {
+            document.getElementById('letter').classList.remove('show');
+            document.getElementById('overlay').classList.remove('show');
+            setTimeout(() => {
+                document.getElementById('envelopeWrapper').classList.remove('open');
+            }, 300);
+        }
+
+        // Falling Snow & Floating Hearts Canvas
+        const canvas = document.getElementById('snow-canvas');
+        const ctx = canvas.getContext('2d');
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+
+        const particles = [];
+        const particleCount = 70;
+
+        for (let i = 0; i < particleCount; i++) {
+            particles.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                r: Math.random() * 3 + 1,
+                d: Math.random() * particleCount,
+                speedY: Math.random() * 1.2 + 0.5,
+                speedX: Math.random() * 0.6 - 0.3,
+                isHeart: Math.random() < 0.2
+            });
+        }
+
+        function drawParticles() {
+            ctx.clearRect(0, 0, width, height);
+            for (let i = 0; i < particleCount; i++) {
+                const p = particles[i];
+                if (p.isHeart) {
+                    ctx.font = `${p.r * 5}px serif`;
+                    ctx.fillStyle = 'rgba(255, 117, 143, 0.7)';
+                    ctx.fillText('❤', p.x, p.y);
+                } else {
+                    ctx.beginPath();
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2, true);
+                    ctx.fill();
+                }
+            }
+            updateParticles();
+        }
+
+        function updateParticles() {
+            for (let i = 0; i < particleCount; i++) {
+                const p = particles[i];
+                p.y += p.speedY;
+                p.x += p.speedX;
+                if (p.y > height) {
+                    p.y = -10;
+                    p.x = Math.random() * width;
+                }
+                if (p.x > width) p.x = 0;
+                if (p.x < 0) p.x = width;
+            }
+        }
+
+        function animate() {
+            drawParticles();
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        window.addEventListener('resize', () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
         });
-      },
-      { threshold: 0.25 }
-    );
-    observer.observe(envelope);
-
-    envelope.addEventListener("click", () => {
-      envelope.classList.toggle("open");
-    });
-  </script>
+    </script>
 </body>
 </html>
