@@ -1,148 +1,130 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Merry Christmas Ayshu ❤️</title>
-    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Christmas Ayshu ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <canvas id="fx-canvas"></canvas>
 
-    <canvas id="snow-canvas"></canvas>
+  <!-- Hero Section (without "Read Your Letter" and "Scroll down") -->
+  <header class="hero">
+    <div class="badge">A Special Christmas Wish ✨</div>
+    <h1>Merry Christmas</h1>
+    <p class="subtitle">To My Dearest Ayshu ❤️</p>
+    <button type="button" class="btn-primary" id="heroPopBtn">Pop Party Popper 🎉</button>
+  </header>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <h1>Merry Christmas</h1>
-        <h2>To My Dearest Ayshu ❤️</h2>
-        <div class="scroll-hint">Scroll down ↓</div>
+  <main class="container">
+    <!-- Christmas Tree Section -->
+    <section class="card tree-section">
+      <h2>Season of Warmth &amp; Love</h2>
+      <div class="tree-wrap" aria-hidden="true">
+        <svg viewBox="0 0 240 260" class="christmas-tree">
+          <circle cx="120" cy="145" r="95" fill="#fdecef" />
+          <polygon points="120,25 55,105 185,105" fill="#1e5631" />
+          <polygon points="120,70 40,158 200,158" fill="#174627" />
+          <polygon points="120,118 28,212 212,212" fill="#12381f" />
+          <rect x="103" y="212" width="34" height="28" rx="4" fill="#8b5a2b" />
+          <rect x="96" y="236" width="48" height="10" rx="5" fill="#f3e9ec" />
+
+          <circle cx="136" cy="88" r="7" fill="#e11d48" />
+          <circle cx="102" cy="96" r="6" fill="#facc15" />
+          <circle cx="152" cy="138" r="7" fill="#facc15" />
+          <circle cx="84" cy="144" r="6" fill="#e11d48" />
+          <circle cx="126" cy="166" r="6" fill="#f8fafc" />
+          <circle cx="166" cy="184" r="7" fill="#e11d48" />
+          <circle cx="72" cy="190" r="7" fill="#fb7185" />
+        </svg>
+      </div>
+      <p class="section-copy">
+        The twinkling lights, the snowy magic, and the warmth of this season remind me of the light you bring into my world. Having you by my side makes every single moment brighter, <strong>Ayshu</strong>.
+      </p>
+    </section>
+
+    <!-- Gift Box Section -->
+    <section class="gift-section">
+      <h2>A Little Surprise Gift</h2>
+      <p class="section-copy">
+        Before you open your letter, tap the gift box below to unwrap a small piece of my heart.
+      </p>
+
+      <button type="button" class="gift-box" id="giftBox" aria-label="Open surprise gift">
+        <span class="gift-lid">
+          <span class="bow-left"></span>
+          <span class="bow-right"></span>
+        </span>
+        <span class="gift-ribbon-v"></span>
+        <span class="gift-body">
+          <span class="gift-ribbon-h"></span>
+        </span>
+      </button>
+
+      <p class="tap-hint" id="giftHint">(Tap the gift box to open 🎁)</p>
+      <div class="gift-message" id="giftMessage" hidden>
+        A warm hug, endless smiles, and a promise that our best days are ahead. ❤️
+      </div>
+    </section>
+
+    <!-- Reasons Section -->
+    <section class="reasons-section">
+      <h2>Why This Christmas Is Special</h2>
+      <p class="section-copy">Three reasons my heart is overflowing with gratitude tonight.</p>
+
+      <div class="reasons-grid">
+        <article class="reason-card">
+          <div class="icon-circle">✨</div>
+          <h3>Our Fresh Start</h3>
+          <p>Every step brought us back to where we truly belong — together, stronger, and ready to write our happiest chapter yet.</p>
+        </article>
+
+        <article class="reason-card">
+          <div class="icon-circle">❤️</div>
+          <h3>Every Little Moment</h3>
+          <p>Your smile, our late-night talks, and the quiet comfort of just knowing you are mine make ordinary days feel magical.</p>
+        </article>
+
+        <article class="reason-card">
+          <div class="icon-circle">🎄</div>
+          <h3>Forever With You</h3>
+          <p>I don't just want to celebrate this Christmas with you — I want every season, every laugh, and every tomorrow by your side.</p>
+        </article>
+      </div>
     </section>
 
     <!-- Envelope Section -->
-    <section class="envelope-section">
-        <h2 class="section-title reveal">A letter for you...</h2>
+    <section class="envelope-section" id="letter-section">
+      <h2>A letter for you...</h2>
 
-        <div class="envelope-wrapper reveal" id="envelopeWrapper" onclick="openLetter()">
-            <div class="envelope">
-                <div class="seal">❤️</div>
-                <div class="envelope-front"></div>
-                <div class="envelope-label">For My Ayshu</div>
-            </div>
-        </div>
-        <p class="reveal envelope-hint">(Tap the envelope to open ✨)</p>
+      <button type="button" class="envelope" id="envelopeBtn" aria-label="Open letter for Ayshu">
+        <span class="envelope-flap"></span>
+        <span class="envelope-pocket"></span>
+        <span class="envelope-seal">❤️</span>
+        <span class="envelope-title">For My Ayshu</span>
+      </button>
+
+      <p class="tap-hint">(Tap the envelope to open ✨)</p>
+      <footer class="footer-note">Made with endless love for Ayshu • Merry Christmas 2026 ❤️</footer>
     </section>
+  </main>
 
-    <!-- Modal Overlay & Letter -->
-    <div class="overlay" id="overlay" onclick="closeLetter()"></div>
-    <div class="letter" id="letter">
-        <button class="close-btn" onclick="closeLetter()">×</button>
-        <h3>Dearest Ayshu,</h3>
+  <!-- Floating Pop Celebration Button -->
+  <button type="button" class="floating-pop" id="floatingPopBtn">Pop Celebration! 🎉</button>
 
-        <p>As Christmas lights fill the sky tonight, my heart fills up thinking about our journey together. 🌟</p>
+  <!-- Letter Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden></div>
+  <div class="letter-modal" id="letterModal" role="dialog" aria-modal="true" aria-labelledby="letterHeading" hidden>
+    <button type="button" class="close-letter" id="closeLetterBtn" aria-label="Close letter">×</button>
+    <h3 id="letterHeading">Dearest Ayshu,</h3>
+    <p>As Christmas lights fill the sky tonight, my heart fills up thinking about our journey together. 🌟</p>
+    <p>After all the distance between us, coming back together has made me love you even more deeply than before. Thank you for holding my hand and returning to me, and for giving our love a fresh start. You aren't just my love — you are my peace, my happiness, and the greatest gift life has given back to me.</p>
+    <p>May this Christmas be a celebration of our new beginning. I promise I will never let go of your hand again, and I will love you and hold you closer through every passing season.</p>
+    <div class="letter-signature">Merry Christmas, My Love ❤️</div>
+  </div>
 
-        <p>After all the distance between us, coming back together has made me love you even more deeply than before. Thank you for holding my hand and returning to me, and for giving our love a fresh start. You aren't just my love — you are my peace, my happiness, and the greatest gift life has given back to me.</p>
-
-        <p>May this Christmas be a celebration of our new beginning. I promise I will never let go of your hand again, and I will love you and hold you closer through every passing season.</p>
-
-        <div class="signature">Merry Christmas, My Love ❤️</div>
-    </div>
-
-    <script>
-        // Scroll Reveal Animation
-        function reveal() {
-            const reveals = document.querySelectorAll('.reveal');
-            for (let i = 0; i < reveals.length; i++) {
-                const windowHeight = window.innerHeight;
-                const elementTop = reveals[i].getBoundingClientRect().top;
-                const elementVisible = 100;
-                if (elementTop < windowHeight - elementVisible) {
-                    reveals[i].classList.add('active');
-                }
-            }
-        }
-        window.addEventListener('scroll', reveal);
-        reveal();
-
-        // Open & Close Letter
-        function openLetter() {
-            document.getElementById('envelopeWrapper').classList.add('open');
-            setTimeout(() => {
-                document.getElementById('letter').classList.add('show');
-                document.getElementById('overlay').classList.add('show');
-            }, 450);
-        }
-
-        function closeLetter() {
-            document.getElementById('letter').classList.remove('show');
-            document.getElementById('overlay').classList.remove('show');
-            setTimeout(() => {
-                document.getElementById('envelopeWrapper').classList.remove('open');
-            }, 300);
-        }
-
-        // Falling Snow & Floating Hearts Canvas
-        const canvas = document.getElementById('snow-canvas');
-        const ctx = canvas.getContext('2d');
-        let width = canvas.width = window.innerWidth;
-        let height = canvas.height = window.innerHeight;
-
-        const particles = [];
-        const particleCount = 70;
-
-        for (let i = 0; i < particleCount; i++) {
-            particles.push({
-                x: Math.random() * width,
-                y: Math.random() * height,
-                r: Math.random() * 3 + 1,
-                d: Math.random() * particleCount,
-                speedY: Math.random() * 1.2 + 0.5,
-                speedX: Math.random() * 0.6 - 0.3,
-                isHeart: Math.random() < 0.2
-            });
-        }
-
-        function drawParticles() {
-            ctx.clearRect(0, 0, width, height);
-            for (let i = 0; i < particleCount; i++) {
-                const p = particles[i];
-                if (p.isHeart) {
-                    ctx.font = `${p.r * 5}px serif`;
-                    ctx.fillStyle = 'rgba(255, 117, 143, 0.7)';
-                    ctx.fillText('❤', p.x, p.y);
-                } else {
-                    ctx.beginPath();
-                    ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
-                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2, true);
-                    ctx.fill();
-                }
-            }
-            updateParticles();
-        }
-
-        function updateParticles() {
-            for (let i = 0; i < particleCount; i++) {
-                const p = particles[i];
-                p.y += p.speedY;
-                p.x += p.speedX;
-                if (p.y > height) {
-                    p.y = -10;
-                    p.x = Math.random() * width;
-                }
-                if (p.x > width) p.x = 0;
-                if (p.x < 0) p.x = width;
-            }
-        }
-
-        function animate() {
-            drawParticles();
-            requestAnimationFrame(animate);
-        }
-        animate();
-
-        window.addEventListener('resize', () => {
-            width = canvas.width = window.innerWidth;
-            height = canvas.height = window.innerHeight;
-        });
-    </script>
+  <script src="script.js"></script>
 </body>
 </html>
