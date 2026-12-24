@@ -1,114 +1,64 @@
 <!DOCTYPE html>
-<html lang="ml">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>-</title>
-    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Noto+Sans+Malayalam:wght@400;600;700&family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Christmas, Ayshu</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <div class="snow-layer" id="snowLayer"></div>
 
-    <!-- Twinkling Stars & Snowfall Containers -->
-    <div id="stars-container"></div>
-    <div id="snow-container"></div>
+  <header class="hero">
+    <h1>Merry Christmas, Ayshu</h1>
+    <p>For my love, as we celebrate a brand new chapter together under the winter lights.</p>
+  </header>
 
-    <!-- Full-Screen Hero Section -->
-    <section class="hero">
-        <div class="hero-content">
-            <div class="star-icon">⭐</div>
-            <p class="subtitle">Season's Greetings</p>
-            <h1 class="main-title">Merry Christmas</h1>
-            <p class="hero-desc">സ്നേഹത്തിന്റെയും സമാധാനത്തിന്റെയും തിളങ്ങുന്ന നക്ഷത്രരാത്രിയിലേക്ക് സ്വാഗതം</p>
-        </div>
+  <main class="letter-stage">
+    <div class="envelope-wrap" id="envelope" aria-label="Christmas letter for Ayshu">
+      <div class="envelope-back"></div>
 
-        <a href="#letter-section" class="scroll-indicator">
-            <span>താഴേക്ക് സ്ക്രോൾ ചെയ്യൂ</span>
-            <div class="arrow">↓</div>
-        </a>
-    </section>
+      <article class="letter">
+        <h2>Dearest Ayshu,</h2>
+        <p>As Christmas lights fill the sky tonight, my heart feels full thinking about our journey. Even though there was a time of distance between us, every moment of that season made one thing even clearer to me. 🌟</p>
+        <p>Coming back together after all the distance has made me love you even deeper than before. Thank you for holding my hand again and giving our love a fresh start. You are not just my love — you are my peace, my happiness, and the greatest gift life has returned to me.</p>
+        <p>May this Christmas be a celebration of our new beginning. I promise I will never let go of your hand again, and I will keep loving and holding you closer through every passing season.</p>
+      </article>
 
-    <!-- Scroll-Reveal Vintage Letter Section -->
-    <section class="letter-section" id="letter-section">
-        <div class="letter-wrapper scroll-reveal">
-            <!-- Red Wax Seal -->
-            <div class="wax-seal">
-                <span>🎄</span>
-            </div>
+      <div class="flap"></div>
+      <div class="envelope-front"></div>
+      <div class="seal">♥</div>
+    </div>
+  </main>
 
-            <!-- Vintage Parchment Letter -->
-            <div class="letter-card">
-                <div class="letter-header">
-                    <span class="date">ഡിസംബർ 25, 2026</span>
-                    <h2>പ്രിയപ്പെട്ടവർക്ക്,</h2>
-                </div>
+  <script>
+    const snowLayer = document.getElementById("snowLayer");
+    const glyphs = ["❄", "✦", "♥", "·"];
+    for (let i = 0; i < 36; i++) {
+      const el = document.createElement("span");
+      el.className = "flake";
+      el.textContent = glyphs[i % glyphs.length];
+      el.style.left = Math.random() * 100 + "vw";
+      el.style.fontSize = (10 + Math.random() * 14) + "px";
+      el.style.animationDuration = (7 + Math.random() * 9) + "s";
+      el.style.animationDelay = (-Math.random() * 10) + "s";
+      snowLayer.appendChild(el);
+    }
 
-                <div class="letter-body">
-                    <p>
-                        ഹൃദയം നിറഞ്ഞ ക്രിസ്മസ് ആശംസകൾ! ❄️✨
-                    </p>
-                    <p>
-                        കഴിഞ്ഞുപോയ ദിവസങ്ങളിലെ എല്ലാ വിഷമങ്ങളും മറന്ന്, പുതിയ പ്രതീക്ഷകളും സ്വപ്നങ്ങളും സമാധാനവും ഈ ക്രിസ്മസ് നിങ്ങളുടെ ജീവിതത്തിൽ കൊണ്ടുവരട്ടെ എന്ന് ഞാൻ ആത്മാർത്ഥമായി പ്രാർത്ഥിക്കുന്നു.
-                    </p>
-                    <p>
-                        നിങ്ങളുടെ ഓരോ ദിനവും സ്നേഹം കൊണ്ടും ചിരി കൊണ്ടും സമൃദ്ധി കൊണ്ടും നിറയട്ടെ! 🎄✨
-                    </p>
-                </div>
-
-                <div class="letter-divider"></div>
-
-                <div class="letter-footer">
-                    <span>ഒത്തിരി സ്നേഹത്തോടെ,</span>
-                    <h3 class="signature">Sanoop S R</h3>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <script>
-        // Generate Twinkling Stars
-        const starsContainer = document.getElementById('stars-container');
-        for (let i = 0; i < 65; i++) {
-            const star = document.createElement('div');
-            star.className = 'star';
-            star.style.left = Math.random() * 100 + 'vw';
-            star.style.top = Math.random() * 100 + 'vh';
-            const size = Math.random() * 2.5 + 1;
-            star.style.width = size + 'px';
-            star.style.height = size + 'px';
-            star.style.animationDuration = (Math.random() * 3 + 2) + 's';
-            star.style.animationDelay = (Math.random() * 3) + 's';
-            starsContainer.appendChild(star);
-        }
-
-        // Generate Smooth Snowfall
-        const snowContainer = document.getElementById('snow-container');
-        const snowSymbols = ['❄', '❅', '•', '✧'];
-        for (let i = 0; i < 40; i++) {
-            const flake = document.createElement('div');
-            flake.className = 'snowflake';
-            flake.innerText = snowSymbols[Math.floor(Math.random() * snowSymbols.length)];
-            flake.style.left = Math.random() * 100 + 'vw';
-            flake.style.fontSize = (Math.random() * 10 + 10) + 'px';
-            flake.style.opacity = Math.random() * 0.7 + 0.3;
-            flake.style.animationDuration = (Math.random() * 6 + 6) + 's';
-            flake.style.animationDelay = (Math.random() * 8) + 's';
-            snowContainer.appendChild(flake);
-        }
-
-        // Scroll Reveal Animation for the Letter
-        const revealElements = document.querySelectorAll('.scroll-reveal');
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
-                }
-            });
-        }, {
-            threshold: 0.2
+    const envelope = document.getElementById("envelope");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) envelope.classList.add("visible");
         });
+      },
+      { threshold: 0.25 }
+    );
+    observer.observe(envelope);
 
-        revealElements.forEach(el => observer.observe(el));
-    </script>
+    envelope.addEventListener("click", () => {
+      envelope.classList.toggle("open");
+    });
+  </script>
 </body>
 </html>
