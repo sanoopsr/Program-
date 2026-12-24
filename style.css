@@ -1,13 +1,12 @@
 :root {
-  --bg-top: #fff8fa;
-  --bg-bottom: #fce7ee;
-  --card-bg: #ffffff;
-  --crimson: #c8104e;
-  --crimson-dark: #930838;
-  --rose-soft: #f7dce5;
-  --text-main: #4a3540;
+  --white: #ffffff;
+  --snow-tint: #fff7f8;
+  --red: #d90429;
+  --red-deep: #9b061f;
+  --red-soft: #ffe5ea;
+  --text-main: #3b2329;
   --gold: #f4c95d;
-  --shadow: 0 14px 36px rgba(147, 8, 56, 0.12);
+  --shadow: 0 14px 34px rgba(155, 6, 31, 0.12);
 }
 
 * {
@@ -22,7 +21,7 @@ html {
 
 body {
   font-family: 'Poppins', sans-serif;
-  background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+  background: linear-gradient(180deg, var(--white) 0%, var(--snow-tint) 55%, var(--red-soft) 100%);
   color: var(--text-main);
   min-height: 100vh;
   overflow-x: hidden;
@@ -50,13 +49,14 @@ body {
 }
 
 .badge {
-  background: #ffffff;
-  color: var(--crimson);
+  background: var(--white);
+  color: var(--red);
+  border: 1.5px solid var(--red-soft);
   padding: 10px 22px;
   border-radius: 999px;
   font-size: 0.95rem;
   font-weight: 500;
-  box-shadow: 0 8px 24px rgba(200, 16, 78, 0.1);
+  box-shadow: 0 8px 22px rgba(217, 4, 41, 0.08);
   margin-bottom: 22px;
 }
 
@@ -65,13 +65,13 @@ body {
   font-size: clamp(3.6rem, 11vw, 5.6rem);
   font-weight: 400;
   line-height: 1.05;
-  color: var(--crimson);
+  color: var(--red);
   margin-bottom: 14px;
 }
 
 .subtitle {
   font-size: clamp(1.15rem, 3.6vw, 1.55rem);
-  color: #5b434d;
+  color: var(--text-main);
   margin-bottom: 34px;
 }
 
@@ -82,16 +82,16 @@ body {
   font-family: inherit;
   font-size: 1.05rem;
   font-weight: 500;
-  color: #ffffff;
-  background: linear-gradient(135deg, var(--crimson), var(--crimson-dark));
-  box-shadow: 0 12px 28px rgba(147, 8, 56, 0.28);
+  color: var(--white);
+  background: linear-gradient(135deg, var(--red), var(--red-deep));
+  box-shadow: 0 12px 28px rgba(155, 6, 31, 0.28);
   cursor: pointer;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 16px 34px rgba(147, 8, 56, 0.35);
+  box-shadow: 0 16px 34px rgba(155, 6, 31, 0.35);
 }
 
 .container {
@@ -107,12 +107,12 @@ body {
 
 .card,
 .reason-card {
-  background: var(--card-bg);
+  background: var(--white);
   border-radius: 28px;
   padding: 40px 26px;
   text-align: center;
   box-shadow: var(--shadow);
-  border-top: 5px solid var(--crimson);
+  border-top: 5px solid var(--red);
 }
 
 .tree-section {
@@ -124,7 +124,7 @@ h2 {
   font-size: clamp(2.5rem, 8vw, 3.3rem);
   font-weight: 400;
   line-height: 1.15;
-  color: var(--crimson);
+  color: var(--red);
   margin-bottom: 16px;
 }
 
@@ -175,8 +175,8 @@ h2 {
   width: 140px;
   height: 106px;
   border-radius: 0 0 18px 18px;
-  background: linear-gradient(180deg, #d81b5a 0%, #9f0d3e 100%);
-  box-shadow: 0 16px 28px rgba(159, 13, 62, 0.25);
+  background: linear-gradient(180deg, var(--red) 0%, var(--red-deep) 100%);
+  box-shadow: 0 16px 28px rgba(155, 6, 31, 0.24);
 }
 
 .gift-ribbon-h {
@@ -185,7 +185,7 @@ h2 {
   left: 0;
   width: 100%;
   height: 16px;
-  background: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.28);
 }
 
 .gift-ribbon-v {
@@ -195,7 +195,7 @@ h2 {
   transform: translateX(-50%);
   width: 26px;
   height: 100%;
-  background: linear-gradient(180deg, #fff5c0 0%, #f4c95d 100%);
+  background: linear-gradient(180deg, var(--white) 0%, #ffe6ea 100%);
   z-index: 3;
   border-radius: 4px;
 }
@@ -207,7 +207,7 @@ h2 {
   width: 160px;
   height: 36px;
   border-radius: 12px;
-  background: linear-gradient(180deg, #e11d48 0%, #b50d44 100%);
+  background: linear-gradient(180deg, #ef233c 0%, var(--red-deep) 100%);
   z-index: 4;
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -238,7 +238,7 @@ h2 {
 
 .tap-hint {
   font-size: 0.98rem;
-  color: #6b4e59;
+  color: #6b424b;
   margin-top: 8px;
 }
 
@@ -246,8 +246,8 @@ h2 {
   margin-top: 14px;
   padding: 14px 18px;
   border-radius: 18px;
-  background: #ffffff;
-  color: var(--crimson-dark);
+  background: var(--white);
+  color: var(--red-deep);
   font-weight: 500;
   box-shadow: var(--shadow);
 }
@@ -269,7 +269,7 @@ h2 {
   height: 66px;
   margin: 0 auto 18px;
   border-radius: 50%;
-  background: #fdecef;
+  background: var(--red-soft);
   display: grid;
   place-items: center;
   font-size: 1.7rem;
@@ -279,7 +279,7 @@ h2 {
   font-family: 'Great Vibes', cursive;
   font-size: 2.35rem;
   font-weight: 400;
-  color: var(--crimson);
+  color: var(--red);
   margin-bottom: 10px;
 }
 
@@ -300,10 +300,10 @@ h2 {
   width: min(100%, 360px);
   height: 230px;
   margin: 26px auto 12px;
-  border: none;
+  border: 2px solid var(--red-soft);
   border-radius: 18px;
-  background: #fff4f7;
-  box-shadow: 0 18px 36px rgba(147, 8, 56, 0.16);
+  background: var(--white);
+  box-shadow: 0 18px 36px rgba(155, 6, 31, 0.14);
   cursor: pointer;
   overflow: hidden;
   transition: transform 0.25s ease;
@@ -319,7 +319,7 @@ h2 {
   left: 0;
   width: 100%;
   height: 62%;
-  background: linear-gradient(180deg, #d81b5a 0%, #a50d40 100%);
+  background: linear-gradient(180deg, var(--red) 0%, var(--red-deep) 100%);
   clip-path: polygon(0 0, 50% 100%, 100% 0);
   z-index: 2;
 }
@@ -327,7 +327,7 @@ h2 {
 .envelope-pocket {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, #fff8fa 45%, #f7dde5 100%);
+  background: linear-gradient(180deg, var(--white) 45%, var(--red-soft) 100%);
   clip-path: polygon(0 100%, 50% 42%, 100% 100%);
   z-index: 1;
 }
@@ -340,11 +340,11 @@ h2 {
   width: 54px;
   height: 54px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #fff3b0, var(--gold));
+  background: linear-gradient(135deg, var(--white), var(--gold));
   display: grid;
   place-items: center;
   font-size: 1.4rem;
-  box-shadow: 0 8px 18px rgba(147, 8, 56, 0.2);
+  box-shadow: 0 8px 18px rgba(155, 6, 31, 0.18);
   z-index: 3;
 }
 
@@ -355,14 +355,14 @@ h2 {
   width: 100%;
   font-family: 'Great Vibes', cursive;
   font-size: 2.2rem;
-  color: var(--crimson);
+  color: var(--red);
   z-index: 3;
 }
 
 .footer-note {
   margin-top: 34px;
   font-size: 0.95rem;
-  color: #6b4e59;
+  color: #6b424b;
 }
 
 /* Floating Pop Button */
@@ -371,15 +371,15 @@ h2 {
   right: 18px;
   bottom: 18px;
   z-index: 25;
-  border: none;
+  border: 2px solid var(--white);
   border-radius: 999px;
   padding: 13px 22px;
   font-family: inherit;
   font-size: 0.95rem;
   font-weight: 600;
-  color: #ffffff;
-  background: linear-gradient(135deg, #ff4d79, var(--crimson));
-  box-shadow: 0 12px 26px rgba(200, 16, 78, 0.35);
+  color: var(--white);
+  background: linear-gradient(135deg, var(--red), var(--red-deep));
+  box-shadow: 0 12px 26px rgba(155, 6, 31, 0.34);
   cursor: pointer;
 }
 
@@ -387,7 +387,7 @@ h2 {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(48, 12, 25, 0.55);
+  background: rgba(59, 10, 20, 0.56);
   backdrop-filter: blur(4px);
   z-index: 40;
 }
@@ -400,11 +400,11 @@ h2 {
   width: min(92vw, 520px);
   max-height: 86vh;
   overflow-y: auto;
-  background: #ffffff;
+  background: var(--white);
   border-radius: 26px;
-  border-top: 7px solid var(--crimson);
+  border-top: 7px solid var(--red);
   padding: 36px 28px 32px;
-  box-shadow: 0 28px 65px rgba(48, 12, 25, 0.35);
+  box-shadow: 0 28px 65px rgba(59, 10, 20, 0.35);
   z-index: 50;
 }
 
@@ -416,8 +416,8 @@ h2 {
   height: 38px;
   border: none;
   border-radius: 50%;
-  background: var(--crimson);
-  color: #ffffff;
+  background: var(--red);
+  color: var(--white);
   font-size: 1.35rem;
   cursor: pointer;
 }
@@ -426,7 +426,7 @@ h2 {
   font-family: 'Great Vibes', cursive;
   font-size: 2.9rem;
   font-weight: 400;
-  color: var(--crimson);
+  color: var(--red);
   text-align: center;
   margin-bottom: 18px;
 }
@@ -441,7 +441,7 @@ h2 {
 .letter-signature {
   font-family: 'Great Vibes', cursive;
   font-size: 2.5rem;
-  color: var(--crimson);
+  color: var(--red);
   text-align: center;
   margin-top: 22px;
 }
