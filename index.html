@@ -15,18 +15,13 @@
         <div class="balloons">2027</div>
 
         <div class="paper-card">
-            <div class="card-top">
-                <div class="card-greeting">
-                    Happy new year to
-                    <strong>Ayshu</strong>
-                </div>
-                <div class="photo-frame">
-                    <img src="photo.jpg" alt="Ayshu memory photo" onerror="this.style.display='none'">
-                </div>
+            <div class="card-greeting">
+                Happy new year to
+                <strong>Ayshu</strong>
             </div>
 
             <div class="card-footer">
-                <div class="card-sub" id="lockLabel">🔒 Locked until 2:15 PM</div>
+                <div class="card-sub" id="lockLabel">🔒 Locked until 2:22 PM</div>
                 <button class="open-btn" id="openBtn" disabled onclick="openLetter()">Locked 🔒</button>
             </div>
         </div>
@@ -39,30 +34,57 @@
                 <div class="time-card"><span id="seconds">00</span><small>SEC</small></div>
             </div>
             <div class="until-text">until unlock</div>
-            <p class="status-note" id="statusNote">Opens strictly at 2:15 PM on Dec 25, 2026.</p>
+            <p class="status-note" id="statusNote">Opens strictly at 2:22 PM on Dec 25, 2026.</p>
         </div>
     </div>
 
-    <!-- Letter Modal (Unlocks at 2:15 PM on Dec 25, 2026) -->
+    <!-- Letter Modal with Swipe (1st: Letter, 2nd: Photo) -->
     <div class="overlay" id="overlay" onclick="closeLetter()">
         <div class="letter-modal" onclick="event.stopPropagation()">
-            <button class="close-btn" onclick="closeLetter()">×</button>
-            <img class="letter-photo" src="photo.jpg" alt="Ayshu memory photo" onerror="this.style.display='none'">
-            <h3>Dearest Ayshu,</h3>
-            <p>As the new year lights fill the sky tonight, my heart fills up thinking about our journey together. 🌟</p>
-            <p>After all the distance between us, coming back together has made me love you even more deeply than before. Thank you for holding my hand and returning to me, and for giving our love a fresh start. You aren't just my love — you are my peace, my happiness, and the greatest gift life has given back to me.</p>
-            <p>May 2027 be a celebration of our new beginning. I promise I will never let go of your hand again, and I will love you and hold you closer through every passing season.</p>
-            <div class="signature">Happy New Year, My Love ❤️</div>
+            <div class="modal-header">
+                <span class="swipe-hint" id="swipeHint">Swipe left for a surprise →</span>
+                <button class="close-btn" onclick="closeLetter()">×</button>
+            </div>
+
+            <div class="slider" id="slider">
+                <!-- Slide 1: Letter -->
+                <div class="slide">
+                    <h3>Dearest Ayshu,</h3>
+                    <p>As the new year lights fill the sky tonight, my heart fills up thinking about our journey together. 🌟</p>
+                    <p>After all the distance between us, coming back together has made me love you even more deeply than before. Thank you for holding my hand and returning to me, and for giving our love a fresh start. You aren't just my love — you are my peace, my happiness, and the greatest gift life has given back to me.</p>
+                    <p>May 2027 be a celebration of our new beginning. I promise I will never let go of your hand again, and I will love you and hold you closer through every passing season.</p>
+                    <div class="signature">Happy New Year, My Love ❤️</div>
+                </div>
+
+                <!-- Slide 2: Photo -->
+                <div class="slide photo-slide">
+                    <img class="letter-photo" src="photo.jpg" alt="Ayshu memory photo" onerror="this.style.display='none'">
+                    <div class="photo-caption">Forever yours, Happy New Year ❤️</div>
+                </div>
+            </div>
+
+            <div class="slider-controls">
+                <button class="nav-btn" onclick="goToSlide(0)">← Letter</button>
+                <div class="dots">
+                    <span class="dot active" id="dot0"></span>
+                    <span class="dot" id="dot1"></span>
+                </div>
+                <button class="nav-btn" onclick="goToSlide(1)">Photo →</button>
+            </div>
         </div>
     </div>
 
     <script>
-        // Target: Dec 25, 2026 14:15:00 (2:15 PM) local time
-        const targetTime = new Date(2026, 11, 25, 14, 15, 0).getTime();
+        // Target: Dec 25, 2026 14:22:00 (2:22 PM) local time
+        const targetTime = new Date(2026, 11, 25, 14, 22, 0).getTime();
 
         const openBtn = document.getElementById('openBtn');
         const lockLabel = document.getElementById('lockLabel');
         const statusNote = document.getElementById('statusNote');
+        const slider = document.getElementById('slider');
+        const dot0 = document.getElementById('dot0');
+        const dot1 = document.getElementById('dot1');
+        const swipeHint = document.getElementById('swipeHint');
 
         function updateCountdown() {
             const now = Date.now();
@@ -97,15 +119,30 @@
 
         function openLetter() {
             if (Date.now() < targetTime) {
-                alert('This letter can only be opened at 2:15 PM on December 25, 2026!');
+                alert('This letter can only be opened at 2:22 PM on December 25, 2026!');
                 return;
             }
             document.getElementById('overlay').classList.add('show');
+            goToSlide(0);
         }
 
         function closeLetter() {
             document.getElementById('overlay').classList.remove('show');
         }
+
+        function goToSlide(index) {
+            slider.scrollTo({
+                left: slider.clientWidth * index,
+                behavior: 'smooth'
+            });
+        }
+
+        slider.addEventListener('scroll', () => {
+            const isSecond = slider.scrollLeft > slider.clientWidth / 2;
+            dot0.classList.toggle('active', !isSecond);
+            dot1.classList.toggle('active', isSecond);
+            swipeHint.textContent = isSecond ? '← Swipe right to read letter' : 'Swipe left for a surprise →';
+        });
 
         updateCountdown();
         setInterval(updateCountdown, 1000);
