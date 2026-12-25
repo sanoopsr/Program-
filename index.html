@@ -9,7 +9,7 @@
 </head>
 <body>
     <!-- Background MP3 Audio -->
-    <audio id="bgMusic" src="music.mp3" loop preload="none"></audio>
+    <audio id="bgMusic" src="music.mp3" loop preload="auto"></audio>
 
     <!-- Continuous Popper / Confetti Shower (Starts when unlocked) -->
     <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
@@ -77,7 +77,7 @@
 
         <div class="music-wrap">
             <button class="music-btn" id="musicBtn" type="button" onclick="toggleMusic()">🎵 Play Music</button>
-            <span class="music-note" id="musicNote">Uses music.mp3 in the same folder</span>
+            <span class="music-note" id="musicNote">Auto-plays at 12:00 AM (tap once if browser blocks)</span>
         </div>
     </div>
 
@@ -129,28 +129,63 @@
         const dot1 = document.getElementById('dot1');
         const swipeHint = document.getElementById('swipeHint');
 
-        // MP3 Audio Controls
+        // MP3 Audio Controls + Midnight Auto-Play with Tap Fallback
         const bgMusic = document.getElementById('bgMusic');
         const musicBtn = document.getElementById('musicBtn');
         const musicNote = document.getElementById('musicNote');
         let isMusicPlaying = false;
+        let autoPlayAttempted = false;
+        let pendingAutoPlayOnTap = false;
+
+        function syncMusicUI(playing) {
+            isMusicPlaying = playing;
+            musicBtn.classList.toggle('playing', playing);
+            musicBtn.textContent = playing ? '⏸️ Pause Music' : '🎵 Play Music';
+        }
+
+        function playMusicNow() {
+            return bgMusic.play().then(() => {
+                pendingAutoPlayOnTap = false;
+                syncMusicUI(true);
+                musicNote.textContent = 'Playing music.mp3';
+                return true;
+            }).catch(() => {
+                syncMusicUI(false);
+                return false;
+            });
+        }
+
+        function triggerMidnightAutoPlay() {
+            if (autoPlayAttempted || isMusicPlaying) return;
+            autoPlayAttempted = true;
+
+            playMusicNow().then((ok) => {
+                if (!ok) {
+                    pendingAutoPlayOnTap = true;
+                    musicNote.textContent = 'Tap anywhere to start music.mp3 ✨';
+                }
+            });
+        }
+
+        // If browser blocked auto-play at 12:00 AM, start on the very first touch/click
+        document.addEventListener('pointerdown', () => {
+            if (pendingAutoPlayOnTap && !isMusicPlaying) {
+                playMusicNow();
+            }
+        }, { passive: true });
 
         function toggleMusic() {
             if (isMusicPlaying) {
                 bgMusic.pause();
-                isMusicPlaying = false;
-                musicBtn.classList.remove('playing');
-                musicBtn.textContent = '🎵 Play Music';
+                pendingAutoPlayOnTap = false;
+                syncMusicUI(false);
                 return;
             }
 
-            bgMusic.play().then(() => {
-                isMusicPlaying = true;
-                musicBtn.classList.add('playing');
-                musicBtn.textContent = '⏸️ Pause Music';
-                musicNote.textContent = 'Playing music.mp3';
-            }).catch(() => {
-                musicNote.textContent = 'music.mp3 not found or blocked by browser';
+            playMusicNow().then((ok) => {
+                if (!ok) {
+                    musicNote.textContent = 'music.mp3 not found or blocked by browser';
+                }
             });
         }
 
@@ -209,6 +244,7 @@
                 document.getElementById('seconds').textContent = '00';
 
                 setSecretVisibility(true);
+                triggerMidnightAutoPlay();
                 openBtn.disabled = false;
                 openBtn.textContent = 'open ↗';
                 lockLabel.textContent = '✨ Unlocked for New Year!';
