@@ -8,15 +8,18 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <!-- Continuous Popper / Confetti Shower (Starts when unlocked) -->
+    <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+
     <div class="container">
-        <!-- Hidden until 8:05 PM on Dec 25, 2026 -->
+        <!-- Hidden until midnight Jan 1, 2027 -->
         <div class="tag secret-reveal" id="secretTag">New year, new chapter</div>
         <h1 class="hero-title secret-reveal" id="secretTitle">Happy New Year,<br><span>My Love</span></h1>
 
         <div class="balloons">2027</div>
 
         <div class="paper-card">
-            <!-- Hidden until 8:05 PM on Dec 25, 2026 -->
+            <!-- Hidden until midnight Jan 1, 2027 -->
             <div class="card-greeting secret-reveal" id="secretGreeting">
                 Happy new year to
                 <strong>Ayshukutti</strong>
@@ -53,7 +56,7 @@
             </div>
 
             <div class="card-footer">
-                <div class="card-sub" id="lockLabel">🔒 Locked until 8:05 PM</div>
+                <div class="card-sub" id="lockLabel">🔒 Locked until midnight</div>
                 <button class="open-btn" id="openBtn" disabled onclick="openLetter()">Locked 🔒</button>
             </div>
         </div>
@@ -65,8 +68,8 @@
                 <div class="time-card"><span id="minutes">00</span><small>MIN</small></div>
                 <div class="time-card"><span id="seconds">00</span><small>SEC</small></div>
             </div>
-            <div class="until-text">until unlock</div>
-            <p class="status-note" id="statusNote">Opens strictly at 8:05 PM on Dec 25, 2026.</p>
+            <div class="until-text">until midnight</div>
+            <p class="status-note" id="statusNote">Opens strictly at 12:00 AM on Jan 1, 2027.</p>
         </div>
     </div>
 
@@ -105,22 +108,56 @@
     </div>
 
     <script>
-        // Target: Dec 25, 2026 20:05:00 (8:05 PM) local time
-        const targetTime = new Date(2026, 11, 25, 20, 5, 0).getTime();
+        // Target: Jan 1, 2027 00:00:00 (12:00 AM) local time
+        const targetTime = new Date(2027, 0, 1, 0, 0, 0).getTime();
 
         const openBtn = document.getElementById('openBtn');
         const lockLabel = document.getElementById('lockLabel');
         const statusNote = document.getElementById('statusNote');
         const secretElements = document.querySelectorAll('.secret-reveal');
+        const confettiLayer = document.getElementById('confettiLayer');
         const slider = document.getElementById('slider');
         const dot0 = document.getElementById('dot0');
         const dot1 = document.getElementById('dot1');
         const swipeHint = document.getElementById('swipeHint');
 
+        let confettiCreated = false;
+
+        function startContinuousPopper() {
+            confettiLayer.classList.add('active');
+            if (confettiCreated) return;
+            confettiCreated = true;
+
+            const particles = ['🎉', '🎊', '❤️', '💖', '✨', '🥳', '💕'];
+            const count = 34;
+
+            for (let i = 0; i < count; i++) {
+                const piece = document.createElement('span');
+                piece.className = 'confetti-piece';
+                piece.textContent = particles[i % particles.length];
+                piece.style.left = `${Math.random() * 100}%`;
+                piece.style.fontSize = `${0.95 + Math.random() * 0.9}rem`;
+                piece.style.animationDuration = `${3.5 + Math.random() * 3.5}s`;
+                piece.style.animationDelay = `${Math.random() * 3}s`;
+                piece.style.setProperty('--drift', `${(Math.random() - 0.5) * 90}px`);
+                piece.style.setProperty('--spin', `${(Math.random() > 0.5 ? 1 : -1) * (360 + Math.random() * 540)}deg`);
+                confettiLayer.appendChild(piece);
+            }
+        }
+
+        function stopContinuousPopper() {
+            confettiLayer.classList.remove('active');
+        }
+
         function setSecretVisibility(isUnlocked) {
             secretElements.forEach((el) => {
                 el.classList.toggle('unlocked', isUnlocked);
             });
+            if (isUnlocked) {
+                startContinuousPopper();
+            } else {
+                stopContinuousPopper();
+            }
         }
 
         function updateCountdown() {
@@ -136,8 +173,8 @@
                 setSecretVisibility(true);
                 openBtn.disabled = false;
                 openBtn.textContent = 'open ↗';
-                lockLabel.textContent = '✨ Unlocked!';
-                statusNote.textContent = 'Time reached — tap open to read your letter.';
+                lockLabel.textContent = '✨ Unlocked for New Year!';
+                statusNote.textContent = 'Midnight has arrived — tap open to read your letter.';
                 return;
             }
 
@@ -159,7 +196,7 @@
 
         function openLetter() {
             if (Date.now() < targetTime) {
-                alert('This letter can only be opened at 8:05 PM on December 25, 2026!');
+                alert('This letter can only be opened at 12:00 AM on January 1, 2027!');
                 return;
             }
             document.getElementById('overlay').classList.add('show');
