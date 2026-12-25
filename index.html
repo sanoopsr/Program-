@@ -9,13 +9,15 @@
 </head>
 <body>
     <div class="container">
-        <div class="tag">New year, new chapter</div>
-        <h1 class="hero-title">Happy New Year,<br><span>My Love</span></h1>
+        <!-- Hidden until midnight Jan 1, 2027 -->
+        <div class="tag secret-reveal" id="secretTag">New year, new chapter</div>
+        <h1 class="hero-title secret-reveal" id="secretTitle">Happy New Year,<br><span>My Love</span></h1>
 
         <div class="balloons">2027</div>
 
         <div class="paper-card">
-            <div class="card-greeting">
+            <!-- Hidden until midnight Jan 1, 2027 -->
+            <div class="card-greeting secret-reveal" id="secretGreeting">
                 Happy new year to
                 <strong>Ayshukutti</strong>
             </div>
@@ -24,26 +26,18 @@
             <div class="panda-track" aria-hidden="true">
                 <div class="panda-walker">
                     <svg class="panda-svg" viewBox="0 0 80 80">
-                        <!-- Ears -->
                         <circle cx="24" cy="20" r="10" fill="#2b1920" />
                         <circle cx="56" cy="20" r="10" fill="#2b1920" />
-                        <!-- Body -->
                         <ellipse cx="40" cy="54" rx="18" ry="16" fill="#ffffff" stroke="#2b1920" stroke-width="2.5" />
-                        <!-- Legs (walking) -->
                         <ellipse class="panda-leg-left" cx="31" cy="69" rx="7" ry="6" fill="#2b1920" />
                         <ellipse class="panda-leg-right" cx="49" cy="69" rx="7" ry="6" fill="#2b1920" />
-                        <!-- Head -->
                         <circle cx="40" cy="34" r="18" fill="#ffffff" stroke="#2b1920" stroke-width="2.5" />
-                        <!-- Eye patches -->
                         <ellipse cx="33" cy="33" rx="5.5" ry="7" transform="rotate(-15 33 33)" fill="#2b1920" />
                         <ellipse cx="47" cy="33" rx="5.5" ry="7" transform="rotate(15 47 33)" fill="#2b1920" />
-                        <!-- Eyes -->
                         <circle cx="34" cy="32" r="2" fill="#fff" />
                         <circle cx="46" cy="32" r="2" fill="#fff" />
-                        <!-- Nose & Smile -->
                         <ellipse cx="40" cy="39" rx="3" ry="2" fill="#2b1920" />
                         <path d="M36 43 Q40 47 44 43" fill="none" stroke="#2b1920" stroke-width="2" stroke-linecap="round" />
-                        <!-- Cheeks -->
                         <circle cx="27" cy="40" r="3" fill="#ff8fa3" opacity="0.7" />
                         <circle cx="53" cy="40" r="3" fill="#ff8fa3" opacity="0.7" />
                     </svg>
@@ -85,7 +79,6 @@
             </div>
 
             <div class="slider" id="slider">
-                <!-- Slide 1: Letter -->
                 <div class="slide">
                     <h3>Dearest Ayshu,</h3>
                     <p>As the new year lights fill the sky tonight, my heart fills up thinking about our journey together. 🌟</p>
@@ -94,7 +87,6 @@
                     <div class="signature">Happy New Year, My Love ❤️</div>
                 </div>
 
-                <!-- Slide 2: Photo -->
                 <div class="slide photo-slide">
                     <img class="letter-photo" src="photo.jpg" alt="Ayshu memory photo" onerror="this.style.display='none'">
                     <div class="photo-caption">Forever yours, Happy New Year ❤️</div>
@@ -119,10 +111,17 @@
         const openBtn = document.getElementById('openBtn');
         const lockLabel = document.getElementById('lockLabel');
         const statusNote = document.getElementById('statusNote');
+        const secretElements = document.querySelectorAll('.secret-reveal');
         const slider = document.getElementById('slider');
         const dot0 = document.getElementById('dot0');
         const dot1 = document.getElementById('dot1');
         const swipeHint = document.getElementById('swipeHint');
+
+        function setSecretVisibility(isUnlocked) {
+            secretElements.forEach((el) => {
+                el.classList.toggle('unlocked', isUnlocked);
+            });
+        }
 
         function updateCountdown() {
             const now = Date.now();
@@ -134,12 +133,15 @@
                 document.getElementById('minutes').textContent = '00';
                 document.getElementById('seconds').textContent = '00';
 
+                setSecretVisibility(true);
                 openBtn.disabled = false;
                 openBtn.textContent = 'open ↗';
                 lockLabel.textContent = '✨ Unlocked for New Year!';
                 statusNote.textContent = 'Midnight has arrived — tap open to read your letter.';
                 return;
             }
+
+            setSecretVisibility(false);
 
             const days = Math.floor(diff / (1000 * 60 * 60 * 24));
             const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
