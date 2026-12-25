@@ -19,6 +19,18 @@ body {
     text-align: center;
 }
 
+/* Hidden until 12:00 AM Jan 1, 2027 */
+.secret-reveal {
+    display: none;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+
+.secret-reveal.unlocked {
+    display: block;
+    opacity: 1;
+}
+
 .tag {
     font-family: 'Caveat', cursive;
     font-size: 1.5rem;
@@ -125,7 +137,6 @@ body {
     animation: popperBlast 6s ease-out infinite;
 }
 
-/* Falling hearts after popper bursts */
 .falling-heart {
     position: absolute;
     top: 6px;
@@ -143,18 +154,10 @@ body {
 .fh6 { left: 50%; animation-delay: 2.62s; }
 
 @keyframes walkToCenterAndExit {
-    0% {
-        left: -75px;
-    }
-    38% {
-        left: calc(50% - 34px);
-    }
-    56% {
-        left: calc(50% - 34px);
-    }
-    100% {
-        left: calc(100% + 40px);
-    }
+    0% { left: -75px; }
+    38% { left: calc(50% - 34px); }
+    56% { left: calc(50% - 34px); }
+    100% { left: calc(100% + 40px); }
 }
 
 @keyframes pandaBob {
@@ -173,41 +176,17 @@ body {
 }
 
 @keyframes popperBlast {
-    0%, 37% {
-        opacity: 0.7;
-        transform: scale(0.9) rotate(0deg);
-    }
-    41% {
-        opacity: 1;
-        transform: scale(1.45) rotate(28deg);
-    }
-    58% {
-        opacity: 1;
-        transform: scale(1.1) rotate(12deg);
-    }
-    66%, 100% {
-        opacity: 0;
-        transform: scale(0.6) rotate(0deg);
-    }
+    0%, 37% { opacity: 0.7; transform: scale(0.9) rotate(0deg); }
+    41% { opacity: 1; transform: scale(1.45) rotate(28deg); }
+    58% { opacity: 1; transform: scale(1.1) rotate(12deg); }
+    66%, 100% { opacity: 0; transform: scale(0.6) rotate(0deg); }
 }
 
 @keyframes heartFall {
-    0% {
-        opacity: 0;
-        transform: translateY(0) scale(0.5) rotate(0deg);
-    }
-    12% {
-        opacity: 1;
-        transform: translateY(8px) scale(1.15) rotate(-12deg);
-    }
-    75% {
-        opacity: 0.95;
-        transform: translateY(54px) scale(0.95) rotate(14deg);
-    }
-    100% {
-        opacity: 0;
-        transform: translateY(72px) scale(0.5) rotate(-8deg);
-    }
+    0% { opacity: 0; transform: translateY(0) scale(0.5) rotate(0deg); }
+    12% { opacity: 1; transform: translateY(8px) scale(1.15) rotate(-12deg); }
+    75% { opacity: 0.95; transform: translateY(54px) scale(0.95) rotate(14deg); }
+    100% { opacity: 0; transform: translateY(72px) scale(0.5) rotate(-8deg); }
 }
 
 .card-footer {
@@ -345,7 +324,6 @@ body {
     font-size: 1.1rem;
 }
 
-/* Swipe Container */
 .slider {
     display: flex;
     overflow-x: auto;
@@ -388,7 +366,6 @@ body {
     margin-top: 14px;
 }
 
-/* Photo Slide */
 .photo-slide {
     display: flex;
     flex-direction: column;
@@ -413,7 +390,6 @@ body {
     text-align: center;
 }
 
-/* Dots & Arrows */
 .slider-controls {
     display: flex;
     justify-content: center;
