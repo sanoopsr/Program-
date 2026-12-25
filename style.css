@@ -17,18 +17,37 @@ body {
     max-width: 480px;
     margin: 0 auto;
     text-align: center;
+    position: relative;
+    z-index: 2;
 }
 
 /* Hidden until 12:00 AM Jan 1, 2027 */
 .secret-reveal {
     display: none;
     opacity: 0;
-    transition: opacity 0.6s ease;
+    transform: translateY(10px) scale(0.97);
+    transition: opacity 0.7s ease, transform 0.7s ease;
 }
 
 .secret-reveal.unlocked {
     display: block;
     opacity: 1;
+    transform: translateY(0) scale(1);
+    animation: revealPop 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes revealPop {
+    0% {
+        opacity: 0;
+        transform: scale(0.88) translateY(12px);
+    }
+    70% {
+        transform: scale(1.03) translateY(-2px);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
 }
 
 .tag {
@@ -267,6 +286,45 @@ body {
     font-size: 0.85rem;
     color: #5c434b;
     margin-top: 6px;
+}
+
+/* Continuous Popper / Confetti Shower after Unlock */
+.confetti-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 20;
+    display: none;
+}
+
+.confetti-layer.active {
+    display: block;
+}
+
+.confetti-piece {
+    position: absolute;
+    top: -30px;
+    opacity: 0.95;
+    animation: confettiRain linear infinite;
+    user-select: none;
+}
+
+@keyframes confettiRain {
+    0% {
+        transform: translate3d(0, -30px, 0) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translate3d(var(--drift, 24px), 108vh, 0) rotate(var(--spin, 540deg));
+        opacity: 0;
+    }
 }
 
 /* Modal Letter & Swipe Slider */
