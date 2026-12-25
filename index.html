@@ -27,7 +27,7 @@
             </div>
 
             <div class="card-footer">
-                <div class="card-sub" id="lockLabel">🔒 Locked until unlock time</div>
+                <div class="card-sub" id="lockLabel">🔒 Locked until midnight</div>
                 <button class="open-btn" id="openBtn" disabled onclick="openLetter()">Locked 🔒</button>
             </div>
         </div>
@@ -40,11 +40,11 @@
                 <div class="time-card"><span id="seconds">00</span><small>SEC</small></div>
             </div>
             <div class="until-text">until midnight</div>
-            <p class="status-note" id="statusNote">Target: Dec 25, 2025 at 10:45 AM.</p>
+            <p class="status-note" id="statusNote">Opens strictly at 12:00 AM on Jan 1, 2027.</p>
         </div>
     </div>
 
-    <!-- Letter Modal -->
+    <!-- Letter Modal (Only opens at 12:00 AM Jan 1, 2027) -->
     <div class="overlay" id="overlay" onclick="closeLetter()">
         <div class="letter-modal" onclick="event.stopPropagation()">
             <button class="close-btn" onclick="closeLetter()">×</button>
@@ -58,8 +58,8 @@
     </div>
 
     <script>
-        // Target: Dec 25, 2025 10:45:00 AM local time
-        const targetTime = new Date(2025, 11, 25, 10, 45, 0).getTime();
+        // Target: Jan 1, 2027 00:00:00 local time
+        const targetTime = new Date(2027, 0, 1, 0, 0, 0).getTime();
 
         const openBtn = document.getElementById('openBtn');
         const lockLabel = document.getElementById('lockLabel');
@@ -77,8 +77,8 @@
 
                 openBtn.disabled = false;
                 openBtn.textContent = 'open ↗';
-                lockLabel.textContent = '✨ Unlocked!';
-                statusNote.textContent = 'Unlocked since Dec 25, 2025 at 10:45 AM.';
+                lockLabel.textContent = '✨ Unlocked for New Year!';
+                statusNote.textContent = 'Midnight has arrived — tap open to read your letter.';
                 return;
             }
 
@@ -92,13 +92,14 @@
             document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
             document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
 
+            // Strictly keep locked until 12:00 AM Jan 1, 2027
             openBtn.disabled = true;
             openBtn.textContent = 'Locked 🔒';
         }
 
         function openLetter() {
             if (Date.now() < targetTime) {
-                alert('This letter can only be opened at 10:45 AM on December 25, 2025!');
+                alert('This letter can only be opened at 12:00 AM on January 1, 2027!');
                 return;
             }
             document.getElementById('overlay').classList.add('show');
