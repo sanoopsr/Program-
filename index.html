@@ -21,7 +21,7 @@
             </div>
 
             <div class="card-footer">
-                <div class="card-sub" id="lockLabel">🔒 Locked until 2:22 PM</div>
+                <div class="card-sub" id="lockLabel">🔒 Locked until midnight</div>
                 <button class="open-btn" id="openBtn" disabled onclick="openLetter()">Locked 🔒</button>
             </div>
         </div>
@@ -33,8 +33,8 @@
                 <div class="time-card"><span id="minutes">00</span><small>MIN</small></div>
                 <div class="time-card"><span id="seconds">00</span><small>SEC</small></div>
             </div>
-            <div class="until-text">until unlock</div>
-            <p class="status-note" id="statusNote">Opens strictly at 2:22 PM on Dec 25, 2026.</p>
+            <div class="until-text">until midnight</div>
+            <p class="status-note" id="statusNote">Opens strictly at 12:00 AM on Jan 1, 2027.</p>
         </div>
     </div>
 
@@ -75,8 +75,8 @@
     </div>
 
     <script>
-        // Target: Dec 25, 2026 14:22:00 (2:22 PM) local time
-        const targetTime = new Date(2026, 11, 25, 14, 22, 0).getTime();
+        // Target: Jan 1, 2027 00:00:00 (12:00 AM) local time
+        const targetTime = new Date(2027, 0, 1, 0, 0, 0).getTime();
 
         const openBtn = document.getElementById('openBtn');
         const lockLabel = document.getElementById('lockLabel');
@@ -98,8 +98,8 @@
 
                 openBtn.disabled = false;
                 openBtn.textContent = 'open ↗';
-                lockLabel.textContent = '✨ Unlocked!';
-                statusNote.textContent = 'Countdown ended — tap open to read your letter.';
+                lockLabel.textContent = '✨ Unlocked for New Year!';
+                statusNote.textContent = 'Midnight has arrived — tap open to read your letter.';
                 return;
             }
 
@@ -119,7 +119,7 @@
 
         function openLetter() {
             if (Date.now() < targetTime) {
-                alert('This letter can only be opened at 2:22 PM on December 25, 2026!');
+                alert('This letter can only be opened at 12:00 AM on January 1, 2027!');
                 return;
             }
             document.getElementById('overlay').classList.add('show');
