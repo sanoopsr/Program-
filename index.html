@@ -13,18 +13,78 @@
     <!-- Unlocked / Inside Letter MP3 Audio -->
     <audio id="unlockMusic" src="file.mp3" loop preload="auto"></audio>
 
+    <!-- Festive Decorations: String Lights, Hanging Ornaments & Wine Glasses -->
+    <div class="festive-decor" aria-hidden="true">
+        <svg class="lights-wire lights-left" viewBox="0 0 320 120" fill="none">
+            <path d="M-10 8 Q80 86 165 36 T325 18" stroke="#c97b84" stroke-width="2" />
+            <circle class="bulb-glow" cx="35" cy="44" r="6" fill="#ffe4a3" />
+            <circle class="bulb-glow delay-1" cx="85" cy="68" r="6" fill="#ff9eb5" />
+            <circle class="bulb-glow delay-2" cx="140" cy="54" r="6" fill="#ffd166" />
+            <circle class="bulb-glow delay-3" cx="205" cy="44" r="6" fill="#f7a8b8" />
+            <circle class="bulb-glow delay-1" cx="268" cy="30" r="6" fill="#ffe4a3" />
+        </svg>
+
+        <svg class="lights-wire lights-right" viewBox="0 0 320 120" fill="none">
+            <path d="M-10 8 Q80 86 165 36 T325 18" stroke="#c97b84" stroke-width="2" />
+            <circle class="bulb-glow delay-2" cx="35" cy="44" r="6" fill="#ffe4a3" />
+            <circle class="bulb-glow" cx="85" cy="68" r="6" fill="#ff9eb5" />
+            <circle class="bulb-glow delay-3" cx="140" cy="54" r="6" fill="#ffd166" />
+            <circle class="bulb-glow delay-1" cx="205" cy="44" r="6" fill="#f7a8b8" />
+            <circle class="bulb-glow" cx="268" cy="30" r="6" fill="#ffe4a3" />
+        </svg>
+
+        <svg class="bauble-hang bauble-1" viewBox="0 0 60 150" fill="none">
+            <line x1="30" y1="0" x2="30" y2="92" stroke="#c97b84" stroke-width="1.5" />
+            <rect x="25" y="90" width="10" height="8" rx="2" fill="#d4a373" />
+            <circle cx="30" cy="118" r="22" fill="#e898ac" stroke="#9e3b56" stroke-width="1.5" />
+            <path d="M12 112 Q30 122 48 112" stroke="#fff7f4" stroke-width="2" />
+            <path d="M14 126 Q30 136 46 126" stroke="#fff7f4" stroke-width="2" />
+        </svg>
+
+        <svg class="bauble-hang bauble-2" viewBox="0 0 60 185" fill="none">
+            <line x1="30" y1="0" x2="30" y2="124" stroke="#c97b84" stroke-width="1.5" />
+            <rect x="25" y="122" width="10" height="8" rx="2" fill="#d4a373" />
+            <circle cx="30" cy="152" r="24" fill="#c9184a" stroke="#7d1030" stroke-width="1.5" />
+            <path d="M10 146 Q30 158 50 146" stroke="#ffe4a3" stroke-width="2" />
+        </svg>
+
+        <svg class="bauble-hang bauble-3" viewBox="0 0 60 135" fill="none">
+            <line x1="30" y1="0" x2="30" y2="82" stroke="#c97b84" stroke-width="1.5" />
+            <rect x="25" y="80" width="10" height="8" rx="2" fill="#d4a373" />
+            <circle cx="30" cy="108" r="19" fill="#ffd166" stroke="#b7853b" stroke-width="1.5" />
+            <path d="M14 104 Q30 113 46 104" stroke="#ffffff" stroke-width="2" />
+        </svg>
+
+        <svg class="wine-decor wine-left" viewBox="0 0 64 90" fill="none">
+            <path d="M16 14 H48 L43 44 C41 53 23 53 21 44 Z" stroke="currentColor" stroke-width="2" fill="rgba(201,24,74,0.14)" />
+            <line x1="32" y1="51" x2="32" y2="78" stroke="currentColor" stroke-width="2" />
+            <line x1="20" y1="78" x2="44" y2="78" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+        </svg>
+
+        <svg class="wine-decor wine-right" viewBox="0 0 64 90" fill="none">
+            <path d="M16 14 H48 L43 44 C41 53 23 53 21 44 Z" stroke="currentColor" stroke-width="2" fill="rgba(201,24,74,0.14)" />
+            <line x1="32" y1="51" x2="32" y2="78" stroke="currentColor" stroke-width="2" />
+            <line x1="20" y1="78" x2="44" y2="78" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+        </svg>
+
+        <svg class="wine-decor wine-mid" viewBox="0 0 80 50" fill="none">
+            <path d="M18 10 L34 24 L34 40 M25 40 H43" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            <path d="M62 10 L46 24 L46 40 M37 40 H55" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+    </div>
+
     <!-- Continuous Popper / Confetti Shower (Starts when unlocked) -->
     <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
 
     <div class="container">
-        <!-- Hidden until midnight Jan 1, 2027 -->
+        <!-- Hidden until unlock time -->
         <div class="tag secret-reveal" id="secretTag">New year, new chapter</div>
         <h1 class="hero-title secret-reveal" id="secretTitle">Happy New Year,<br><span>My Love</span></h1>
 
         <div class="balloons">2027</div>
 
         <div class="paper-card">
-            <!-- Hidden until midnight Jan 1, 2027 -->
+            <!-- Hidden until unlock time -->
             <div class="card-greeting secret-reveal" id="secretGreeting">
                 Happy new year to
                 <strong>Ayshukutti</strong>
@@ -52,12 +112,12 @@
                     <span class="popper-cone">🎉</span>
                 </div>
 
-                <span class="falling-heart fh1">❤️</span>
-                <span class="falling-heart fh2">💖</span>
-                <span class="falling-heart fh3">💕</span>
+                <span class="falling-heart fh1">♥️</span>
+                <span class="falling-heart fh2">💝</span>
+                <span class="falling-heart fh3">🩵</span>
                 <span class="falling-heart fh4">💗</span>
-                <span class="falling-heart fh5">❤️</span>
-                <span class="falling-heart fh6">💓</span>
+                <span class="falling-heart fh5">💜</span>
+                <span class="falling-heart fh6">💙</span>
             </div>
 
             <div class="card-footer">
@@ -80,7 +140,6 @@
         <div class="music-wrap">
             <div class="controls-row">
                 <button class="music-btn" id="musicBtn" type="button" onclick="toggleMusic()">🎵 Play music</button>
-                <button class="mood-btn secret-reveal" id="moodBtn" type="button" onclick="toggleMidnightMood()">🌙 Midnight Glow</button>
             </div>
             <span class="music-note" id="musicNote">Hello ayshummaa💋🩵</span>
         </div>
@@ -100,7 +159,7 @@
                     <p>As the new year lights fill the sky tonight, my heart fills up thinking about our journey together. 🌟</p>
                     <p>After all the distance between us, coming back together has made me love you even more deeply than before. Thank you for holding my hand and returning to me, and for giving our love a fresh start. You aren't just my love — you are my peace, my happiness, and the greatest gift life has given back to me.</p>
                     <p>May 2027 be a celebration of our new beginning. I promise I will never let go of your hand again, and I will love you and hold you closer through every passing season.</p>
-                    <div class="signature">Happy New Year, My Love ❤️</div>
+                    <div class="signature">Happy New Year, My Love 🩵</div>
                 </div>
 
                 <div class="slide photo-slide">
@@ -129,26 +188,12 @@
         const statusNote = document.getElementById('statusNote');
         const secretElements = document.querySelectorAll('.secret-reveal');
         const confettiLayer = document.getElementById('confettiLayer');
-        const moodBtn = document.getElementById('moodBtn');
         const slider = document.getElementById('slider');
         const dot0 = document.getElementById('dot0');
         const dot1 = document.getElementById('dot1');
         const swipeHint = document.getElementById('swipeHint');
 
-        // Midnight Mood State (auto-enabled on unlock, user can still toggle)
-        let autoMidnightApplied = false;
-
-        function setMidnightMood(enabled) {
-            document.body.classList.toggle('midnight-mood', enabled);
-            if (moodBtn) {
-                moodBtn.textContent = enabled ? '☀️ Day Glow' : '🌙 Midnight Glow';
-            }
-        }
-
-        function toggleMidnightMood() {
-            const nextState = !document.body.classList.contains('midnight-mood');
-            setMidnightMood(nextState);
-        }
+        const customMusicCaption = 'Hello ayshummaa💋🩵';
 
         // Dual MP3 Audio Controls: music.mp3 (locked) -> file.mp3 (unlocked / inside)
         const lockMusic = document.getElementById('bgMusic');
@@ -165,25 +210,19 @@
             return isUnlockedState ? unlockMusic : lockMusic;
         }
 
-        function getActiveTrackName() {
-            return isUnlockedState ? 'file.mp3' : 'music.mp3';
-        }
-
         function syncMusicUI(playing) {
             isMusicPlaying = playing;
             if (!musicBtn) return;
             musicBtn.classList.toggle('playing', playing);
-            musicBtn.textContent = playing
-                ? `⏸️ Pause ${getActiveTrackName()}`
-                : `🎵 Play ${getActiveTrackName()}`;
+            musicBtn.textContent = playing ? '⏸️ Pause music' : '🎵 Play music';
         }
 
-        function playAudioElement(audioEl, label) {
+        function playAudioElement(audioEl) {
             if (!audioEl) return Promise.resolve(false);
             return audioEl.play().then(() => {
                 pendingUnlockAutoPlayOnTap = false;
                 syncMusicUI(true);
-                if (musicNote) musicNote.textContent = `Playing ${label}`;
+                if (musicNote) musicNote.textContent = customMusicCaption;
                 return true;
             }).catch(() => {
                 syncMusicUI(false);
@@ -200,18 +239,17 @@
             if (unlockAutoPlayAttempted && !forcePlay && isMusicPlaying) return;
             unlockAutoPlayAttempted = true;
 
-            playAudioElement(unlockMusic, 'file.mp3').then((ok) => {
+            playAudioElement(unlockMusic).then((ok) => {
                 if (!ok) {
                     pendingUnlockAutoPlayOnTap = true;
-                    if (musicNote) musicNote.textContent = 'Tap anywhere to start file.mp3 ✨';
+                    if (musicNote) musicNote.textContent = customMusicCaption;
                 }
             });
         }
 
-        // Fallback: if browser blocks auto-play at zero, start file.mp3 on first tap/click
         document.addEventListener('pointerdown', () => {
             if (pendingUnlockAutoPlayOnTap && isUnlockedState && !isMusicPlaying) {
-                playAudioElement(unlockMusic, 'file.mp3');
+                playAudioElement(unlockMusic);
             }
         }, { passive: true });
 
@@ -228,25 +266,9 @@
                 return;
             }
 
-            playAudioElement(activeAudio, getActiveTrackName()).then((ok) => {
+            playAudioElement(activeAudio).then((ok) => {
                 if (!ok && musicNote) {
-                    musicNote.textContent = `${getActiveTrackName()} not found or blocked by browser`;
-                }
-            });
-        }
-
-        if (lockMusic) {
-            lockMusic.addEventListener('error', () => {
-                if (!isUnlockedState && musicNote) {
-                    musicNote.textContent = 'Add music.mp3 to the same folder as index.html';
-                }
-            });
-        }
-
-        if (unlockMusic) {
-            unlockMusic.addEventListener('error', () => {
-                if (isUnlockedState && musicNote) {
-                    musicNote.textContent = 'Add file.mp3 to the same folder as index.html';
+                    musicNote.textContent = 'Audio unavailable in browser';
                 }
             });
         }
@@ -260,7 +282,7 @@
             if (confettiCreated) return;
             confettiCreated = true;
 
-            const particles = ['🎉', '🎊', '❤️', '💖', '✨', '🥳', '💕'];
+            const particles = ['🩵', '🎊', '🌝', '🐼', '✨', '💋', '💕'];
             const count = 34;
 
             for (let i = 0; i < count; i++) {
@@ -287,13 +309,8 @@
             });
             if (isUnlocked) {
                 startContinuousPopper();
-                if (!autoMidnightApplied) {
-                    autoMidnightApplied = true;
-                    setMidnightMood(true);
-                }
             } else {
                 stopContinuousPopper();
-                setMidnightMood(false);
             }
         }
 
